@@ -200,9 +200,10 @@ Build a browser-local snack poll in the **GitHub Copilot App**. Use **Spec Kit**
 
 **Prereqs:** GitHub Copilot App, Copilot CLI, `uv`, and access to the Spec Kit Copilot plugin marketplace.
 
-**Demo video:** [Watch or download the Snack Court demo (MP4)](media/videos/scenario-8-speckit-snack-court.mp4)
-
 https://github.com/user-attachments/assets/fb9748b7-afb4-457e-8d66-d81b518876eb
+
+<!-- Fallback for VS Code markdown preview (GitHub renders the link above as a player). -->
+<video src="media/videos/scenario-8-speckit-snack-court.mp4" controls width="720"></video>
 
 → Follow [docs/scenario-8-speckit-snack-court.md](docs/scenario-8-speckit-snack-court.md)
 
