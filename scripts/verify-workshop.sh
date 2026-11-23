@@ -40,11 +40,8 @@ echo "🔎 Sample apps"
 check examples/scenario-2-bookshelf-app/server.mjs
 check examples/scenario-2-bookshelf-app/public/index.html
 check examples/scenario-2-bookshelf-app/data/books.json
-check examples/scenario-3-legacy-cobol-library/README.md
 check examples/scenario-5-etl-climate-pipeline/docker-compose.yml
-check examples/scenario-6-angular-realworld-react/README.md
-check examples/scenario-7-balloon-message/README.md
-check examples/scenario-8-snack-court/README.md
+check examples/scenario-5-etl-climate-pipeline/init.sql
 
 echo ""
 echo "🔎 Videos"

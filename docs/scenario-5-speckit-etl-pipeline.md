@@ -9,6 +9,7 @@ Execute the **complete Spec Kit lifecycle** orchestrated by **Squad**, landing t
 
 See [docs/prerequisites.md](prerequisites.md). Key for this scenario:
 - GitHub Copilot CLI signed in: `brew install --cask copilot-cli` (macOS) or `npm install -g @github/copilot@latest`.
+- Node.js 22.20+ for the skills installer.
 - Docker — **Docker Desktop** (most users) or **colima** (macOS CLI alternative: `brew install colima docker`, then `colima start`).
 - Python 3.12+ & uv: `curl -LsSf https://astral.sh/uv/install.sh | sh`
 - Spec Kit: `uv tool install specify-cli --from git+https://github.com/github/spec-kit.git` & `specify check`
@@ -33,9 +34,9 @@ Both should return **HTTP 200** with CSV headers. If not, check network access o
 
 ## Step 1 — Stand up the target database
 
-The folder `examples/scenario-5-etl-climate-pipeline/` already has `docker-compose.yml` and `init.sql` (schema "climate" with tables: co2_emissions, population, country_metrics).
+Clone the workshop repository if needed. Its `examples/scenario-5-etl-climate-pipeline/` folder contains `docker-compose.yml` and `init.sql` (schema "climate" with tables: co2_emissions, population, country_metrics).
 
-Start the container:
+From the workshop repository root, start the container:
 
 ```bash
 # Make sure Docker is running: start Docker Desktop, or on colima run `colima start`
@@ -50,19 +51,17 @@ Connection string: `postgresql://etl:etl_workshop@localhost:5432/climate_db`
 
 ## Step 2 — Initialize Spec Kit
 
-Open a terminal and `cd` into the example folder (if you aren't already there from Step 1):
-
-```bash
-cd examples/scenario-5-etl-climate-pipeline
-```
+Continue in the example folder from Step 1. In a new terminal, navigate to that folder in your workshop clone.
 
 Initialize Spec Kit **first** — it creates the `/speckit.*` commands and the speckit custom agent definitions in `.github/agents` that the Squad needs to reference:
 
 ```bash
-specify init .
+specify init . --integration copilot --integration-options="--commands"
 ```
 
-When prompted, choose **Copilot** as the AI agent and your **terminal** choice. This creates `.specify/`, registers `/speckit.*`, and writes the `speckit.*.agent.md` definitions under `.github/agents`.
+When prompted, choose your **terminal** type. The commands layout creates `.specify/`, registers `/speckit.*`, and writes the `speckit.*.agent.md` definitions under `.github/agents`.
+
+If Spec Kit rejects `--commands`, use `specify init . --integration copilot` instead; older releases default to the commands layout. Alternatively, upgrade with `uv tool upgrade specify-cli` and retry.
 
 ## Step 3 — Install the skills tooling
 

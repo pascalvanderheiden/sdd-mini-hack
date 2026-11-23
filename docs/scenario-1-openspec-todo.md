@@ -12,17 +12,18 @@ See the consolidated prerequisites guide: [docs/prerequisites.md](prerequisites.
 - VS Code with GitHub Copilot + Copilot Chat signed in.
 - Node.js 20.19+.
 - OpenSpec: `npm install -g @fission-ai/openspec@latest`.
+- [Playwright MCP configured for VS Code](prerequisites.md#playwright-mcp-configuration).
 
-## Step 1 — Open the scenario folder
+## Step 1 — Create a project folder
 
-This scenario runs from its example folder in the repo (everything you create stays scoped here):
+From any parent directory you choose, create and open a project folder:
 
 ```bash
-cd examples/scenario-1-openspec-todo
+mkdir todolite && cd todolite
 code .
 ```
 
-Open a terminal in this folder for the next steps.
+You can choose another folder name or use an existing empty folder. Open a terminal in the project folder for the next steps.
 
 ## Step 2 — Initialize OpenSpec
 

@@ -3,26 +3,28 @@
 Execute the **complete Spec Kit lifecycle** orchestrated by **Squad** to modernize the **Angular RealWorld** app's frontend to **React** — same UI, frontend only — and validate it with **Playwright**.
 
 **Time:** ~75 minutes
-**Tooling:** GitHub Copilot CLI (Squad custom agent) + Spec Kit + Node.js 20.19+ + Playwright (MCP or CLI)
+**Tooling:** GitHub Copilot CLI (Squad custom agent) + Spec Kit + Node.js 22.20+ + Playwright (MCP or CLI)
 
 ## Prereqs
 
 See [docs/prerequisites.md](prerequisites.md). Key for this scenario:
 - GitHub Copilot CLI signed in: `brew install --cask copilot-cli` (macOS) or `npm install -g @github/copilot@latest`.
-- Node.js 20.19+ (`node --version`).
+- Node.js 22.20+ (`node --version`) for the skills installer.
 - **Python 3.12+ & uv** (Spec Kit installs via `uv tool install`): `curl -LsSf https://astral.sh/uv/install.sh | sh` (macOS/Linux) or `powershell -c "irm https://astral.sh/uv/install.ps1 | iex"` (Windows). Restart your terminal, then `uv --version`.
 - Spec Kit: `uv tool install specify-cli --from git+https://github.com/github/spec-kit.git` & `specify check`
 - **Squad CLI**: `npm install -g @bradygaster/squad-cli` (`squad doctor`).
-- **Playwright** — MCP is preconfigured (`.mcp.json` / `.vscode/mcp.json`). CLI backup: `npm install -g playwright && npx playwright install chromium`.
+- **Playwright** — [configure MCP for Copilot CLI](prerequisites.md#playwright-mcp-configuration), or use the CLI backup: `npm install -g playwright && npx playwright install chromium`.
 
 ## Step 0 — Get the source app (the UI you must reproduce)
 
-Clone the Angular RealWorld app into the scenario folder. This is the **reference frontend** — your React port must match it screen-for-screen.
+From any parent directory you choose, create a project folder and clone the Angular RealWorld app into it. This is the **reference frontend** — your React port must match it screen-for-screen.
 
 ```bash
-cd examples/scenario-6-angular-realworld-react
+mkdir angular-react-modernization && cd angular-react-modernization
 git clone --recurse-submodules https://github.com/realworld-apps/angular-realworld-example-app.git angular-source
 ```
+
+You can choose another folder name or use an existing empty folder.
 
 > **Submodule required:** the Angular app pulls its **theme/styling from a git submodule** (`realworld`, referenced by `angular.json` as `realworld/assets/theme/styles.css`). `--recurse-submodules` fetches it during the clone. If you already cloned **without** it (the app will look unstyled), initialize it now:
 >
@@ -40,19 +42,21 @@ npm install
 npm start   # serves on http://localhost:4200
 ```
 
-Browse the app: home feed, sign in / sign up, article view, editor, profile, settings. These are the screens you'll reproduce in React. When done, `cd ..` back to `examples/scenario-6-angular-realworld-react`.
+Browse the app: home feed, sign in / sign up, article view, editor, profile, settings. These are the screens you'll reproduce in React. When done, stop the server with `Ctrl+C` and `cd ..` back to the project folder.
 
 > **Backend note:** RealWorld frontends use a hosted public API. You are modernizing the **frontend only** — do not build or change any backend.
 
 ## Step 1 — Initialize Spec Kit
 
-From the scenario folder (`examples/scenario-6-angular-realworld-react`):
+From the project folder:
 
 ```bash
-specify init .
+specify init . --integration copilot --integration-options="--commands"
 ```
 
-When prompted, choose **Copilot** as the AI agent and your **terminal** choice. This creates `.specify/`, registers `/speckit.*`, and writes the `speckit.*.agent.md` definitions under `.github/agents`. The Squad creates **one extra member per speckit agent definition** it finds there.
+When prompted, choose your **terminal** type. The commands layout creates `.specify/`, registers `/speckit.*`, and writes the `speckit.*.agent.md` definitions under `.github/agents`. The Squad creates **one extra member per speckit agent definition** it finds there.
+
+If Spec Kit rejects `--commands`, use `specify init . --integration copilot` instead; older releases default to the commands layout. Alternatively, upgrade with `uv tool upgrade specify-cli` and retry.
 
 ## Step 2 — Install the skills tooling
 
@@ -121,10 +125,10 @@ Once specs are validated, send:
 ```
 Specs look good. Lead, kick off the implementation in one go following the Spec Kit implement pattern, distributing the tasks to the core team. Build the React frontend in react-app/ that reproduces the Angular UI exactly, reusing the existing RealWorld API.
 
-As you complete each task, mark it done in specs/<feature-name>/tasks.md. When implementation finishes, write a short test report (Playwright tests run, pass/fail counts, screens covered) to specs/<feature-name>/test-report.md, and a short quickstart.md (in the example folder) with the exact commands to run the React app and the Playwright tests manually.
+As you complete each task, mark it done in specs/<feature-name>/tasks.md. When implementation finishes, write a short test report (Playwright tests run, pass/fail counts, screens covered) to specs/<feature-name>/test-report.md, and a short quickstart.md (in the project folder) with the exact commands to run the React app and the Playwright tests manually.
 ```
 
-The Implement-phase member orchestrates the core team (scaffolding, components, routing, API client, Playwright tests) to build `examples/scenario-6-angular-realworld-react/react-app/`, **check off the tasks in `tasks.md`**, and produce a short **`test-report.md`** plus a **`quickstart.md`**.
+The Implement-phase member orchestrates the core team (scaffolding, components, routing, API client, Playwright tests) to build `react-app/`, **check off the tasks in `tasks.md`**, and produce a short **`test-report.md`** plus a **`quickstart.md`**.
 
 ## Step 7 — Validate the React app
 
@@ -157,9 +161,9 @@ UI matches and the Playwright suite passes? Validation complete.
 - **`uv` not found / Spec Kit install fails** → install uv first: `curl -LsSf https://astral.sh/uv/install.sh | sh` (Windows: `powershell -c "irm https://astral.sh/uv/install.ps1 | iex"`), restart the terminal, then re-run the Spec Kit install. Needs Python 3.12+.
 - **`specify` not found** → `uv tool install specify-cli --from git+https://github.com/github/spec-kit.git` and restart terminal.
 - **Squad agent not in picker** → Ensure `.github/agents/squad.agent.md` exists.
-- **No speckit members hired** → Run `specify init .` (Step 1) **before** hiring the squad so `.github/agents/speckit.*.agent.md` exist.
+- **No speckit members hired** → Run the Spec Kit initialization from Step 1 **before** hiring the squad so `.github/agents/speckit.*.agent.md` exist.
 - **Angular app unstyled / missing theme** → the `realworld` submodule wasn't initialized. From `angular-source`, run `git submodule update --init --recursive`.
-- **Angular app won't start** → use Node 20.19+, delete `angular-source/node_modules`, re-run `npm install`. Running the source is optional — the cloned code is enough reference.
+- **Angular app won't start** → use Node 22.20+, delete `angular-source/node_modules`, re-run `npm install`. Running the source is optional — the cloned code is enough reference.
 - **Playwright browsers missing** → `npx playwright install chromium`.
 - **Port already in use** → Vite picks the next free port; check the terminal for the actual URL.
 

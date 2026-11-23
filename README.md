@@ -16,23 +16,24 @@ Pick **one** of the eight scenarios below, watch the short video, and follow the
 | 4 | Personal Assistant | Copilot CLI + Squad + OpenSpec | [docs/scenario-4-cli-squad-assistant.md](docs/scenario-4-cli-squad-assistant.md) |
 | 5 | ETL Pipeline (data) | Copilot CLI + Squad + Spec Kit | [docs/scenario-5-speckit-etl-pipeline.md](docs/scenario-5-speckit-etl-pipeline.md) |
 | 6 | Angular → React Modernization | Copilot CLI + Squad + Spec Kit + Playwright | [docs/scenario-6-speckit-angular-react.md](docs/scenario-6-speckit-angular-react.md) |
-| 7 | Shareable Balloon Message | Copilot CLI/Desktop + GitHub Issues + Wayfinder | [docs/scenario-7-copilot-app-balloon.md](docs/scenario-7-copilot-app-balloon.md) |
+| 7 | Shareable Balloon Message | GitHub Copilot App + GitHub Issues + Wayfinder | [docs/scenario-7-copilot-app-balloon.md](docs/scenario-7-copilot-app-balloon.md) |
 | 8 | Spec Kit · Snack Court | GitHub Copilot App + Spec Kit + Spec Kit Canvas | [docs/scenario-8-speckit-snack-court.md](docs/scenario-8-speckit-snack-court.md) |
 
-Each scenario has an `examples/scenario-N-…/` folder. Most run from that folder; Scenario 8 starts in a fresh local folder.
+Scenarios 2 and 5 use starter files in `examples/`. Start the other scenarios in a project folder wherever you like.
 
-## Common prerequisites (scenarios 1–7)
+## Common prerequisites
 
-- **VS Code** with **GitHub Copilot** + **Copilot Chat** signed in.
-- **Node.js 20.19+** (`node --version`).
-- **Playwright MCP** is preconfigured for VS Code (`.vscode/mcp.json`) and Copilot CLI (`.mcp.json`). It runs on demand via `npx @playwright/mcp@latest`. You can also use **Playwright CLI** as a backup (`npm install -g playwright && npx playwright install chromium`).
+- Sign in to **GitHub Copilot** in the client your scenario uses.
+- Install **Node.js** (`node --version`) at the version required by your scenario.
+- Configure **Playwright MCP** in your workspace or client when needed; see [setup instructions](docs/prerequisites.md#playwright-mcp-configuration).
 
 For a complete scenario-by-scenario prerequisites matrix (including hackathon-only extras), see [docs/prerequisites.md](docs/prerequisites.md).
+
+For Scenarios 2 and 5, clone the workshop repository to get the starter files:
 
 ```bash
 git clone https://github.com/pascalvanderheiden/sdd-mini-hack.git
 cd sdd-mini-hack
-code .
 ```
 
 ---
@@ -129,6 +130,7 @@ Execute the **complete Spec Kit lifecycle** orchestrated by the **Squad** team, 
 **Extra prereqs**
 
 - Docker with docker compose (`docker --version`).
+- Node.js 22.20+ for the skills installer.
 - Python 3.12+ and uv: `curl -LsSf https://astral.sh/uv/install.sh | sh`
 - Spec Kit: `uv tool install specify-cli --from git+https://github.com/github/spec-kit.git`
 - GitHub Copilot CLI signed in (`copilot --help`).
@@ -155,7 +157,7 @@ Use **Copilot CLI** with the **Squad** agent to run the full **Spec Kit** lifecy
 - GitHub Copilot CLI signed in (`copilot --help`).
 - Squad: `npm install -g @bradygaster/squad-cli` (`squad doctor`).
 - Spec Kit: `uv tool install specify-cli --from git+https://github.com/github/spec-kit.git`.
-- Node.js 20.19+ and Playwright (MCP preconfigured; CLI backup `npm install -g playwright && npx playwright install chromium`).
+- Node.js 22.20+ and Playwright ([MCP setup](docs/prerequisites.md#playwright-mcp-configuration); CLI backup `npm install -g playwright && npx playwright install chromium`).
 
 **Demo video**
 
@@ -168,17 +170,18 @@ https://github.com/user-attachments/assets/3b11f5a8-1d03-4a7d-8bc4-36196ca4f930
 
 ---
 
-## Scenario 7 — Shareable Balloon Message with Copilot and Wayfinder SDD
+## Scenario 7 — Shareable Balloon Message with GitHub Copilot App and Wayfinder SDD
 
-Use **GitHub Copilot CLI or the GitHub Copilot Desktop App**, **GitHub Issues**, and Matt Pocock's Wayfinder process to turn a playful Balloon idea into a specification, implementation ticket, working app, and reviewed change.
+Use the **GitHub Copilot App**, **GitHub Issues**, and Matt Pocock's Wayfinder process to turn a playful Balloon idea into a specification, implementation ticket, working app, and reviewed change.
 
 **Extra prereqs**
 
 - GitHub Issues are recommended for the workshop flow; Matt Pocock's skills can also use local files or GitLab.
-- Fork this repository, or create and push a dedicated Scenario 7 repository with the GitHub CLI.
-- GitHub Copilot CLI, or the [GitHub Copilot Desktop App](https://github.com/features/ai/github-app) for [macOS](https://gh.io/copilot-app-mac) or [Windows](https://gh.io/copilot-app-win64).
-- Matt Pocock's skills installed with `npx skills@latest add mattpocock/skills`.
-- Node.js 20.19+ and Playwright (MCP preconfigured; CLI backup `npm install -g playwright && npx playwright install chromium`).
+- Create or use a GitHub repository with Issues enabled.
+- [GitHub Copilot App](docs/prerequisites.md#github-copilot-app-setup), Git, and an authenticated GitHub account.
+- GitHub CLI signed in (`gh auth status`) to create a repository.
+- Matt Pocock's skills installed with `npx skills@latest add mattpocock/skills --agent github-copilot`.
+- Node.js 22.20+ and Playwright ([MCP setup](docs/prerequisites.md#playwright-mcp-configuration); CLI backup `npm install -g playwright && npx playwright install chromium`).
 
 **Demo video**
 
@@ -205,7 +208,7 @@ Build a browser-local snack poll in the **GitHub Copilot App**. Use **Spec Kit**
 
 ---
 
-Two small skills are included under `.github/skills/`. Copilot can use them when relevant; you do not have to invoke them manually.
+Two small skills are included under `.github/skills/`. Copilot can use them when the workshop repository is in the workspace; copy or install them into a standalone project if desired.
 
 - [`frontend-design`](.github/skills/frontend-design/SKILL.md) — opinionated UI defaults for scenarios 1, 2, 4, and 7.
 - [`legacy-cobol-explorer`](.github/skills/legacy-cobol-explorer/SKILL.md) — domain notes for the COBOL sample in scenario 3.
@@ -226,14 +229,8 @@ Two small skills are included under `.github/skills/`. Copilot can use them when
 ├── .mcp.json             # MCP config for Copilot CLI
 ├── docs/                 # 8 scenario guides (one per scenario)
 ├── examples/
-│   ├── scenario-1-openspec-todo/        # Scenario 1 (greenfield, from scratch)
-│   ├── scenario-2-bookshelf-app/        # Scenario 2 starter
-│   ├── scenario-3-legacy-cobol-library/ # Scenario 3 (clone COBOL source here)
-│   ├── scenario-4-cli-squad-assistant/  # Scenario 4 (greenfield, from scratch)
-│   ├── scenario-5-etl-climate-pipeline/ # Scenario 5 starter (PostgreSQL ETL)
-│   ├── scenario-6-angular-realworld-react/ # Scenario 6 working folder (Angular→React)
-│   ├── scenario-7-balloon-message/         # Scenario 7 greenfield working folder
-│   └── scenario-8-snack-court/             # Scenario 8 launch instructions
+│   ├── scenario-2-bookshelf-app/         # Scenario 2 starter app
+│   └── scenario-5-etl-climate-pipeline/ # Scenario 5 PostgreSQL starter
 ├── media/videos/         # demo videos
 └── scripts/              # Verification helper
 ```

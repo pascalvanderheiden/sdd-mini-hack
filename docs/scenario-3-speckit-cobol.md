@@ -22,20 +22,20 @@ See the consolidated prerequisites guide: [docs/prerequisites.md](prerequisites.
   - `uv tool install specify-cli --from git+https://github.com/github/spec-kit.git`
   - `specify check`
 
-## Step 1 — Open the scenario folder
+## Step 1 — Create a project folder
 
-This scenario runs from its example folder in the repo (everything you create stays scoped here):
+From any parent directory you choose, create and open a project folder:
 
 ```bash
-cd examples/scenario-3-legacy-cobol-library
+mkdir cobol-modernization && cd cobol-modernization
 code .
 ```
 
-Open a terminal in this folder for the next steps.
+You can choose another folder name or use an existing empty folder. Open a terminal in the project folder for the next steps.
 
 ## Step 2 — Get the source app (the behavior you must preserve)
 
-Clone the legacy COBOL accounting system into the scenario folder. This is the **reference
+Clone the legacy COBOL accounting system into the project folder. This is the **reference
 program** — your modern rewrite must reproduce its operations.
 
 ```bash
@@ -81,17 +81,19 @@ Walk through the menu:
 - **3 — Debit Account** subtracts an amount (only if funds allow) and shows the new balance.
 - **4 — Exit** quits.
 
-Note the exact prompts and outputs. When done, `cd ..` back to `examples/scenario-3-legacy-cobol-library`.
+Note the exact prompts and outputs. When done, `cd ..` back to the project folder.
 
 ## Step 5 — Initialize Spec Kit
 
-From the scenario folder (`examples/scenario-3-legacy-cobol-library`):
+From the project folder:
 
 ```bash
-specify init --here --ai copilot
+specify init --here --integration copilot --integration-options="--commands"
 ```
 
-When prompted, accept the defaults. This creates `.specify/` and registers `/speckit.*` slash commands in Copilot Chat.
+When prompted, accept the defaults. The commands layout creates `.specify/` and registers `/speckit.*` slash commands in Copilot Chat.
+
+If Spec Kit rejects `--commands`, use `specify init --here --integration copilot` instead; older releases default to the commands layout. Alternatively, upgrade with `uv tool upgrade specify-cli` and retry.
 
 ## Step 6 — Constitution
 

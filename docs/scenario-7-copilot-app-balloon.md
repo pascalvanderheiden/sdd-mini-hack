@@ -1,42 +1,26 @@
-# Scenario 7 — Shareable Balloon Message with Copilot and Wayfinder SDD
+# Scenario 7 — Shareable Balloon Message with GitHub Copilot App and Wayfinder SDD
 
 Turn a playful idea into a reviewed implementation by moving from questions, to specification, to a GitHub Issue, to code.
 
 **Time:** ~75 minutes  
-**Tooling:** GitHub Copilot CLI or Desktop App + GitHub Issues + Matt Pocock skills + Playwright
+**Tooling:** GitHub Copilot App + GitHub Issues + Matt Pocock skills + Playwright
 
 ## Prereqs
 
 See [docs/prerequisites.md](prerequisites.md). Key requirements:
 
 - GitHub Issues are recommended for this scenario. Matt Pocock's skills can also use local files or GitLab, but those variants are not covered by the workshop steps.
-- A fork of this workshop repository, or a dedicated GitHub repository for Scenario 7.
-- GitHub Copilot CLI, or the [GitHub Copilot Desktop App](https://github.com/features/ai/github-app):
-  - [Install for macOS](https://gh.io/copilot-app-mac)
-  - [Install for Windows](https://gh.io/copilot-app-win64)
-- GitHub CLI installed and authenticated (`gh auth status`).
-- Node.js 20.19+.
-- Playwright through the repository MCP configuration or the CLI backup.
+- A GitHub repository with Issues enabled.
+- The [GitHub Copilot App](prerequisites.md#github-copilot-app-setup), Git, and a GitHub account with a Copilot plan or your own model provider.
+- GitHub CLI installed and authenticated (`gh auth status`) to create a repository.
+- Node.js 22.20+ for the skills installer.
+- Playwright through the App's [MCP configuration](prerequisites.md#playwright-mcp-configuration) or the CLI backup.
 
 ## Step 1 — Prepare the scenario repository
 
-The repository intentionally contains no Balloon application. All app, specification, and test files are generated during this scenario.
+All app, specification, and test files are generated during this scenario.
 
-### Option A — Fork the workshop repository (recommended)
-
-Fork and clone the workshop:
-
-```bash
-gh repo fork pascalvanderheiden/sdd-mini-hack --clone
-cd sdd-mini-hack/examples/scenario-7-balloon-message
-code .
-```
-
-Enable GitHub Issues on the fork if needed. This option preserves the complete workshop context and links.
-
-### Option B — Create a dedicated repository
-
-In your terminal, first browse to the folder where you want to create the project. Then create and publish an empty repository:
+From any parent directory you choose, create and publish an empty repository. This example creates a **public** repository; replace `--public` with `--private` or `--internal` if needed.
 
 ```bash
 mkdir balloon-message
@@ -44,38 +28,36 @@ cd balloon-message
 git init -b main
 git commit --allow-empty -m "Initialize Balloon project"
 gh repo create balloon-message --public --source=. --remote=origin --push
-code .
+git switch -c balloon-workshop
 ```
 
-This creates a public repository. Replace `--public` with `--private` or `--internal` if needed. Enable GitHub Issues if they are not already available.
+Enable GitHub Issues if they are not already available. You can choose another folder and repository name, or use a feature branch in an existing GitHub repository with Issues enabled.
 
-In either option, use the VS Code terminal in the scenario workspace for the remaining setup commands.
+Use a terminal in this project folder for the remaining setup commands.
 
 ## Step 2 — Install and configure Matt Pocock's skills
 
-From the VS Code terminal in the scenario folder or dedicated repository, install the process skills:
+From the project folder, install the process skills for GitHub Copilot:
 
 ```bash
-npx skills@latest add mattpocock/skills
+npx skills@latest add mattpocock/skills --agent github-copilot
 ```
 
-In the installer, include `setup-matt-pocock-skills`, `wayfinder`, `to-spec`, `to-ticket`, `implement`, and `code-review`, and install them for the Copilot client you will use.
+In the installer, include `setup-matt-pocock-skills`, `wayfinder`, `to-spec`, `to-tickets`, `implement`, `code-review`, `research`, `prototype`, `grilling`, `domain-modeling`, and `tdd`.
 
-To use the **GitHub Copilot Desktop App**:
+Open the **GitHub Copilot App** after installing the skills:
 
-1. Open the app and select **Add session**.
-2. Choose **Local folder or repository**.
-3. Select the scenario folder from your fork, or the `balloon-message` folder you just created.
+1. Next to **Sessions**, select **+** and choose **Open local folder**.
+2. Select the `balloon-message` folder you just created, or your existing project folder.
+3. Start a session on **This computer** using **Current checkout** so the project-installed skills are available.
 
-To use **GitHub Copilot CLI**, open it from that same folder.
-
-In the new Desktop App or CLI session, run:
+In the App session, run:
 
 ```text
 /setup-matt-pocock-skills
 ```
 
-Choose **GitHub Issues** as the issue tracker for this workshop. The setup also supports local files and GitLab for other workflows. In a fork, keep generated documentation inside `examples/scenario-7-balloon-message/`; in a dedicated repository, keep it at the repository root.
+Choose **GitHub Issues** as the issue tracker for this workshop. The setup also supports local files and GitLab for other workflows. Keep generated documentation at the project root.
 
 ## Step 3 — Chart the work with Wayfinder
 
@@ -94,13 +76,13 @@ Wayfinder creates a `wayfinder:map` issue and child decision tickets.
 
 ## Step 4 — Resolve every Wayfinder issue
 
-In the GitHub Copilot Desktop App, type `#` to search for and select each child issue created by the map, then run:
+In the GitHub Copilot App, type `#` to search for and select each child issue created by the map, then run:
 
 ```text
 /wayfinder #<selected-issue>
 ```
 
-In Copilot CLI, paste the issue URL if the `#` picker is unavailable. Depending on the ticket, Wayfinder may guide a research task, a grilling conversation, or a prototype. Repeat this for every issue until all decision tickets are resolved and the map's route is clear.
+Depending on the ticket, Wayfinder may guide a research task, a grilling conversation, or a prototype. Repeat this for every issue until all decision tickets are resolved and the map's route is clear.
 
 Keep these decisions:
 
@@ -109,44 +91,46 @@ Keep these decisions:
 - Message is required and limited to 280 characters.
 - Share Links use cryptographically random URL-safe identifiers, never sequential IDs.
 - A Share Link is reusable for seven days, then expires. It cannot be edited or revoked in version 1.
-- No accounts, moderation, filtering, rate limiting, analytics, or delivery integrations.
+- Use Node.js, Express, and SQLite with a vanilla browser UI; add API and Playwright end-to-end tests.
+- Support keyboard users, screen readers, and reduced motion.
+- No accounts, moderation, filtering, rate limiting, analytics, delivery integrations, or production hosting.
 - `CONTEXT.md` contains the glossary.
 - ADR-0001 records the seven-day reusable-link decision.
 
 ## Step 5 — Convert the map into a specification
 
-Select the resolved Wayfinder map with `#` in the Desktop App, then run:
+Select the resolved Wayfinder map with `#` in the App, then run:
 
 ```text
 /to-spec #<wayfinder-map-issue>
 ```
 
-In Copilot CLI, use the map issue URL instead. Review the generated specification, `CONTEXT.md`, and ADR-0001 before continuing.
+Review the generated specification, `CONTEXT.md`, and ADR-0001 before continuing.
 
 ## Step 6 — Create the implementation GitHub Issues
 
 Send:
 
 ```text
-/to-ticket
+/to-tickets
 ```
 
-The skill converts the current specification into implementation issues. Open them and verify that another developer could implement each one without the chat history.
+Review and approve the proposed implementation issues and their blocking dependencies. Verify that another developer could implement each issue without the chat history.
 
 ## Step 7 — Implement the issues with Fleet
 
-Open a new Copilot CLI or Desktop App coding session. Use Fleet to implement all generated issues in parallel. In the Desktop App, type `#` and select every implementation issue:
+In the App session, use Fleet to implement the currently unblocked issues in parallel. Type `#` and select each ready issue:
 
 ```text
-/fleet /implement #<issue-1> #<issue-2> #<issue-3>
+/fleet /implement #<ready-issue-1> #<ready-issue-2>
 ```
 
-In Copilot CLI, use the issue URLs if the `#` picker is unavailable. Fleet distributes the issues across agents; each `/implement` run reads its issue and linked specification, validates the work, and invokes `/code-review` automatically.
+Fleet distributes the issues across agents; each `/implement` run reads its issue and linked specification, validates the work, and invokes `/code-review` automatically. Repeat with newly unblocked issues until all are complete.
 
 Expected generated structure:
 
 ```text
-examples/scenario-7-balloon-message/
+balloon-message/
 ├── CONTEXT.md
 ├── docs/adr/0001-seven-day-share-links.md
 ├── package.json
@@ -193,10 +177,10 @@ Manual checklist:
 
 ## Troubleshooting
 
-- Copilot cannot access the repository → confirm the selected client is authorized for the repository.
-- `/wayfinder` or another process skill is missing → rerun `npx skills@latest add mattpocock/skills`, include `setup-matt-pocock-skills` and the required workflow skills, then run `/setup-matt-pocock-skills`.
+- Copilot cannot access the repository → confirm the App is authorized for the repository.
+- `/wayfinder` or another process skill is missing → rerun `npx skills@latest add mattpocock/skills --agent github-copilot`, include `setup-matt-pocock-skills` and the required workflow skills, then start a new App session in the same checkout.
 - Issue creation fails → enable GitHub Issues and confirm write permission.
-- `npm` or Node is missing → install Node.js 20.19+.
+- `npm` or Node is missing → install Node.js 22.20+.
 - Playwright browser is missing → run `npx playwright install chromium`.
 - SQLite native package fails to install → use the Node version required by the generated `package.json`, reinstall dependencies, and rerun the API tests.
 

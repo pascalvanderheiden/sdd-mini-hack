@@ -1,16 +1,16 @@
 ---
 name: legacy-cobol-explorer
-description: Domain knowledge for the legacy COBOL accounting system used in Scenario 3 (cloned from github.com/tjsingh85/cobol-accounting-system into examples/scenario-3-legacy-cobol-library/cobol-source). Use when reading, explaining, or modernizing that program.
+description: 'Domain knowledge for the legacy COBOL accounting system used in Scenario 3, cloned into cobol-source/. Use when reading, explaining, or modernizing that program.'
 ---
 
 # Legacy COBOL explorer
 
 This skill applies to the **COBOL accounting system** participants clone in Scenario 3 into
-`examples/scenario-3-legacy-cobol-library/cobol-source/` (source:
+their project's `cobol-source/` folder (source:
 [tjsingh85/cobol-accounting-system](https://github.com/tjsingh85/cobol-accounting-system)).
 Use it whenever a participant or another agent needs to understand or modernize that program.
 
-> The source is **not committed** to this repo — it is cloned during the scenario. The
+> The source is **not included** in this skill — it is cloned during the scenario. The
 > structure and rules below describe what you'll find once cloned.
 
 ## What the program does

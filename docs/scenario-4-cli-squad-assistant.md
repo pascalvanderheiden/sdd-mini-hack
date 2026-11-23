@@ -14,14 +14,17 @@ See the consolidated prerequisites guide: [docs/prerequisites.md](prerequisites.
 - Squad: `npm install -g @bradygaster/squad-cli` (`squad doctor`).
 - OpenSpec: `npm install -g @fission-ai/openspec@latest`.
 - `gh` CLI signed in (`gh auth status`).
+- [Playwright MCP configured for Copilot CLI](prerequisites.md#playwright-mcp-configuration), or Playwright CLI.
 
-## Step 1 — Open the scenario folder
+## Step 1 — Create a project folder
 
-This scenario runs from its example folder in the repo (the Squad and OpenSpec artifacts stay scoped here):
+From any parent directory you choose, create a project folder:
 
 ```bash
-cd examples/scenario-4-cli-squad-assistant
+mkdir daydesk && cd daydesk
 ```
+
+You can choose another folder name or use an existing empty folder. Squad and OpenSpec artifacts stay in this project folder.
 
 ## Step 2 — Initialize OpenSpec and Squad
 
@@ -106,10 +109,9 @@ If MCP is unavailable, run Playwright CLI as backup (`npx playwright test`) and 
 
 ## Step 8 — Run and validate
 
-Open a second terminal:
+Open a second terminal in the same project folder:
 
 ```bash
-cd examples/scenario-4-cli-squad-assistant
 npm start
 ```
 

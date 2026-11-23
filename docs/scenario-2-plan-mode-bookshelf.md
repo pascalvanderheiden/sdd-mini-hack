@@ -11,10 +11,11 @@ See the consolidated prerequisites guide: [docs/prerequisites.md](prerequisites.
 
 - VS Code with GitHub Copilot + Copilot Chat signed in.
 - Node.js 20.19+.
+- [Playwright MCP configured for VS Code](prerequisites.md#playwright-mcp-configuration).
 
 ## Step 1 — Open the scenario folder
 
-This scenario runs from its example folder in the repo:
+Clone the workshop repository if needed, then from its root open the example folder:
 
 ```bash
 cd examples/scenario-2-bookshelf-app
@@ -121,7 +122,7 @@ Report pass/fail per step.
 
 - Add a "Currently reading" filter.
 - Show total pages read across all books.
-- Add a Playwright test file under `examples/scenario-2-bookshelf-app/tests/`.
+- Add a Playwright test file under `tests/`.
 
 ## Troubleshooting
 

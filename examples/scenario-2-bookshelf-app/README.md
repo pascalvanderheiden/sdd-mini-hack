@@ -15,6 +15,7 @@ See the consolidated prerequisites guide: [../../docs/prerequisites.md](../../do
 
 - VS Code with GitHub Copilot + Copilot Chat signed in.
 - Node.js 20.19+.
+- [Playwright MCP configured for VS Code](../../docs/prerequisites.md#playwright-mcp-configuration).
 
 ## Quick Start
 
