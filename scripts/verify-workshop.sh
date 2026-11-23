@@ -21,6 +21,7 @@ check docs/scenario-4-cli-squad-assistant.md
 check docs/scenario-5-speckit-etl-pipeline.md
 check docs/scenario-6-speckit-angular-react.md
 check docs/scenario-7-copilot-app-balloon.md
+check docs/scenario-8-speckit-snack-court.md
 
 echo ""
 echo "🔎 MCP and editor config"
@@ -43,6 +44,7 @@ check examples/scenario-3-legacy-cobol-library/README.md
 check examples/scenario-5-etl-climate-pipeline/docker-compose.yml
 check examples/scenario-6-angular-realworld-react/README.md
 check examples/scenario-7-balloon-message/README.md
+check examples/scenario-8-snack-court/README.md
 
 echo ""
 echo "🔎 Videos"
@@ -52,7 +54,8 @@ check media/videos/scenario-3-speckit-legacy-modernization.mp4
 check media/videos/scenario-4-squad-cli.mp4
 check media/videos/scenario-5-cli-etl-pipeline.mp4
 check media/videos/scenario-6-angular-react.mp4
-check media/videos/scenario-7-balloon-message.mp4
+check media/videos/scenario-7-wayfinder.mp4
+check media/videos/scenario-8-speckit-snack-court.mp4
 
 echo ""
 echo "🔎 JSON validity"

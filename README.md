@@ -6,7 +6,7 @@
 
 > Learn spec-driven development and agentic engineering in one focused hour.
 
-Pick **one** of the seven scenarios below, watch the short video, and follow the matching scenario doc.
+Pick **one** of the eight scenarios below, watch the short video, and follow the matching scenario doc.
 
 | # | Scenario | Tooling | Guide |
 |---|---|---|---|
@@ -17,10 +17,11 @@ Pick **one** of the seven scenarios below, watch the short video, and follow the
 | 5 | ETL Pipeline (data) | Copilot CLI + Squad + Spec Kit | [docs/scenario-5-speckit-etl-pipeline.md](docs/scenario-5-speckit-etl-pipeline.md) |
 | 6 | Angular → React Modernization | Copilot CLI + Squad + Spec Kit + Playwright | [docs/scenario-6-speckit-angular-react.md](docs/scenario-6-speckit-angular-react.md) |
 | 7 | Shareable Balloon Message | Copilot CLI/Desktop + GitHub Issues + Wayfinder | [docs/scenario-7-copilot-app-balloon.md](docs/scenario-7-copilot-app-balloon.md) |
+| 8 | Spec Kit · Snack Court | GitHub Copilot App + Spec Kit + Spec Kit Canvas | [docs/scenario-8-speckit-snack-court.md](docs/scenario-8-speckit-snack-court.md) |
 
-Each scenario has an `examples/scenario-N-…/` folder — the location you run it from. Some come with starter files; others contain only a README and are populated as you go.
+Each scenario has an `examples/scenario-N-…/` folder. Most run from that folder; Scenario 8 starts in a fresh local folder.
 
-## Common prerequisites (all scenarios)
+## Common prerequisites (scenarios 1–7)
 
 - **VS Code** with **GitHub Copilot** + **Copilot Chat** signed in.
 - **Node.js 20.19+** (`node --version`).
@@ -190,6 +191,20 @@ https://github.com/user-attachments/assets/0b850db4-ad44-424e-9fd2-9ce1d4481897
 
 ---
 
+## Scenario 8 — Spec Kit · Snack Court
+
+Build a browser-local snack poll in the **GitHub Copilot App**. Use **Spec Kit** and its **Spec-Driven Development** canvas to go from a shared feature brief to a working app.
+
+**Prereqs:** GitHub Copilot App, Copilot CLI, `uv`, and access to the Spec Kit Copilot plugin marketplace.
+
+**Demo video:** [Watch or download the Snack Court demo (MP4)](media/videos/scenario-8-speckit-snack-court.mp4)
+
+<video src="media/videos/scenario-8-speckit-snack-court.mp4" controls width="720"></video>
+
+→ Follow [docs/scenario-8-speckit-snack-court.md](docs/scenario-8-speckit-snack-court.md)
+
+---
+
 Two small skills are included under `.github/skills/`. Copilot can use them when relevant; you do not have to invoke them manually.
 
 - [`frontend-design`](.github/skills/frontend-design/SKILL.md) — opinionated UI defaults for scenarios 1, 2, 4, and 7.
@@ -209,7 +224,7 @@ Two small skills are included under `.github/skills/`. Copilot can use them when
 ├── .github/skills/       # Optional Copilot skills
 ├── .vscode/              # Editor + MCP config (Playwright)
 ├── .mcp.json             # MCP config for Copilot CLI
-├── docs/                 # 7 scenario guides (one per scenario)
+├── docs/                 # 8 scenario guides (one per scenario)
 ├── examples/
 │   ├── scenario-1-openspec-todo/        # Scenario 1 (greenfield, from scratch)
 │   ├── scenario-2-bookshelf-app/        # Scenario 2 starter
@@ -217,7 +232,8 @@ Two small skills are included under `.github/skills/`. Copilot can use them when
 │   ├── scenario-4-cli-squad-assistant/  # Scenario 4 (greenfield, from scratch)
 │   ├── scenario-5-etl-climate-pipeline/ # Scenario 5 starter (PostgreSQL ETL)
 │   ├── scenario-6-angular-realworld-react/ # Scenario 6 working folder (Angular→React)
-│   └── scenario-7-balloon-message/         # Scenario 7 greenfield working folder
+│   ├── scenario-7-balloon-message/         # Scenario 7 greenfield working folder
+│   └── scenario-8-snack-court/             # Scenario 8 launch instructions
 ├── media/videos/         # demo videos
 └── scripts/              # Verification helper
 ```

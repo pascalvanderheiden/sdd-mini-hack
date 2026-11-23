@@ -1,6 +1,6 @@
 # Workshop Prerequisites
 
-## Baseline requirements (all scenarios)
+## Baseline requirements (scenarios 1–7)
 
 | Requirement | macOS install command | Windows install command |
 |---|---|---|
@@ -80,3 +80,13 @@
 | GitHub CLI | `brew install gh && gh auth login` | `winget install -e --id GitHub.cli; gh auth login` |
 | Node.js 20.19+ | `brew install node@20` | `winget install -e --id OpenJS.NodeJS.LTS` |
 | Playwright CLI (backup) | `npm install -g playwright && npx playwright install chromium` | `npm install -g playwright; npx playwright install chromium` |
+
+### Scenario 8: Spec Kit · Snack Court
+
+| Requirement | macOS install command | Windows install command |
+|---|---|---|
+| GitHub Copilot App | [macOS installer](https://gh.io/copilot-app-mac) | [Windows installer](https://gh.io/copilot-app-win64) |
+| GitHub Copilot CLI | `brew install --cask copilot-cli` | `npm install -g @github/copilot@latest` |
+| uv | `brew install uv` | `winget install -e --id astral-sh.uv` |
+
+Sign in to GitHub Copilot and make sure your account can access the `github/spec-kit-copilot` marketplace. Install Specify CLI and the Spec Kit Canvas plugin using the [scenario guide](scenario-8-speckit-snack-court.md). This scenario does not require VS Code or a clone of the workshop repo.
